@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <h1>Welcome to My Django App</h1>
+    <p>You are successfully logged in as <strong>{{ user.username }}</strong>!</p>
+    
+    <div class="info-card">
+        <h2>User Information</h2>
+        <ul>
+            <li><strong>Username:</strong> {{ user.username }}</li>
+            <li><strong>Email:</strong> {{ user.email|default:"Not provided" }}</li>
+            <li><strong>First Name:</strong> {{ user.first_name|default:"Not provided" }}</li>
+            <li><strong>Last Name:</strong> {{ user.last_name|default:"Not provided" }}</li>
+            <li><strong>Date Joined:</strong> {{ user.date_joined|date:"F d, Y" }}</li>
+        </ul>
+    </div>
+
+    <div class="actions">
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-secondary">Logout</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
