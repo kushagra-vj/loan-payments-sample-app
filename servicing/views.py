@@ -65,6 +65,7 @@ class LoanViewSet(viewsets.ModelViewSet):
         data.setdefault('payment_mode', 'ach')
         data.setdefault('status', 'initiated')
         # payment_amount and payment_frequency should be provided by client
+        # Assume that we make a 3rd party Vendor call here to initiate payment processing request
         serializer = PaymentRequestSerializer(data=data)
         if serializer.is_valid():
             serializer.save()
@@ -79,6 +80,7 @@ class LoanViewSet(viewsets.ModelViewSet):
         serializer = PaymentHistorySerializer(history, many=True)
         return Response(serializer.data)
     
+    #Assume that this endpoint is called by the external payment processor webhook
     @action(detail=True, methods=['post'], url_path='payment-webhook', authentication_classes=[],permission_classes=[])
     def payment_webhook(self, request, pk=None):
         """Webhook endpoint to update payment request status to processed (success)"""
